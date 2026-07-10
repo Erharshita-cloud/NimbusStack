@@ -4,7 +4,7 @@
 
 resource "aws_security_group" "alb_sg" {
   name        = "ALB-SG"
-  description = "Security Group for Application Load Balancer"
+  description = "Allowing HTTP and HTTPS"
   vpc_id      = aws_vpc.three_tier_vpc.id
 
   ingress {
@@ -42,11 +42,11 @@ resource "aws_security_group" "alb_sg" {
 
 resource "aws_security_group" "app_sg" {
   name        = "APP-SG"
-  description = "Security Group for Application Servers"
+  description = "Security Group for EC2 Application Server"
   vpc_id      = aws_vpc.three_tier_vpc.id
 
   ingress {
-    description     = "Allow HTTP from ALB"
+    description     = "Allow traffic only from the ALB"
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
@@ -57,7 +57,7 @@ resource "aws_security_group" "app_sg" {
   # Remove SSH rule completely
 
   egress {
-    description = "Allow outbound traffic"
+    description = "Allow outbound access (internet via NAT, RDS, AWS services)"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -65,7 +65,7 @@ resource "aws_security_group" "app_sg" {
   }
 
   tags = {
-    Name = "App-SG"
+    Name = "APP-SG"
   }
 }
 

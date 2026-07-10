@@ -117,3 +117,8 @@ variable "alert_email" {
   description = "Email address for SNS notifications"
   type        = string
 }
+
+variable "ami_id" {
+  type = string
+}
+

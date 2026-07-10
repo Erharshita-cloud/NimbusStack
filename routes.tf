@@ -83,7 +83,7 @@ resource "aws_route_table" "private_db_rt" {
 
 resource "aws_route_table_association" "private_db1_assoc" {
   subnet_id      = aws_subnet.private_db_1.id
-  route_table_id = aws_route_table.private_db_rt_1.id
+  route_table_id = aws_route_table.private_db_rt.id
 }
 
 resource "aws_route_table_association" "private_db2_assoc" {

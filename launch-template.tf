@@ -1,8 +1,8 @@
 resource "aws_launch_template" "three_tier_lt" {
 
-  name_prefix   = "ThreeTier-LT-"
-  image_id      = "ami-0d351f1b760a30161"
-  instance_type = "t3.micro"
+  name = "ThreeTier-LT"
+  image_id      = var.ami_id
+  instance_type = var.instance_type
 
   vpc_security_group_ids = [
     aws_security_group.app_sg.id
@@ -25,6 +25,19 @@ resource "aws_launch_template" "three_tier_lt" {
     http_tokens                 = "required"
     http_put_response_hop_limit = 2
     instance_metadata_tags      = "enabled"
+  }
+
+ block_device_mappings {
+    device_name = "/dev/xvda"
+
+    ebs {
+      volume_size           = 20
+      volume_type           = "gp3"
+      iops                  = 3000
+      throughput            = 125
+      encrypted             = true
+      delete_on_termination = true
+    }
   }
 
   user_data = base64encode(

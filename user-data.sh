@@ -31,26 +31,26 @@ dnf install -y git
 # Install unzip
 dnf install -y unzip
 
-# Install MariaDB Client
+# Install MySQL/MariaDB client
 dnf install -y mariadb105
 
-# Enable Apache
+# Enable and start Apache
 systemctl enable httpd
 systemctl start httpd
 
-# Clean existing files
+# Clean Apache web root
 rm -rf /var/www/html/*
 
-# Clone application
+# Clone GitHub repository
 git clone https://github.com/Erharshita-cloud/napoleon-bikes-platform.git /tmp/napoleon-bikes-platform
 
-# Copy files
+# Copy repository contents (including hidden files)
 cp -a /tmp/napoleon-bikes-platform/. /var/www/html/
 
-# Remove temporary files
+# Remove temporary directory
 rm -rf /tmp/napoleon-bikes-platform
 
-# Create environment file
+# Create application .env
 cat > /var/www/html/.env <<EOF
 DB_HOST=systemthreetier-rds.chm8wsuk08mo.ap-south-1.rds.amazonaws.com
 DB_PORT=3306
@@ -59,18 +59,20 @@ DB_USER=admin
 DB_PASS=Goelaparna15
 EOF
 
-# Secure environment file
+# Secure .env
 chown apache:apache /var/www/html/.env
 chmod 600 /var/www/html/.env
 
-# Ownership
+# Set ownership
 chown -R apache:apache /var/www/html
 
-# Permissions
+# Set directory permissions
 find /var/www/html -type d -exec chmod 755 {} \;
+
+# Set file permissions
 find /var/www/html -type f -exec chmod 644 {} \;
 
-# Health check endpoint
+# Create health check endpoint if missing
 if [ ! -f /var/www/html/health.php ]; then
 cat > /var/www/html/health.php <<EOF
 <?php
@@ -82,7 +84,7 @@ fi
 # Restart Apache
 systemctl restart httpd
 
-# Verify service
+# Verify Apache is running
 systemctl is-active --quiet httpd
 
 echo "========== USER DATA COMPLETED =========="

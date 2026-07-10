@@ -3,7 +3,7 @@
 #########################################################
 
 resource "aws_db_subnet_group" "rds_subnet_group" {
-  name = "threetier-rds-subnet-group"
+  name = "threetier-db-subnetgroup"
 
   subnet_ids = [
     aws_subnet.private_db_1.id,
@@ -11,7 +11,7 @@ resource "aws_db_subnet_group" "rds_subnet_group" {
   ]
 
   tags = {
-    Name = "threetier-rds-subnet-group"
+    Name = "threetier-db-subnetgroup"
   }
 }
 
@@ -24,17 +24,16 @@ resource "aws_db_instance" "three_tier_rds" {
   identifier = "threetier-rds"
 
   engine         = "mysql"
-  engine_version = "8.0"
+  engine_version = "8.4.8"
 
   instance_class = "db.t3.micro"
 
   allocated_storage     = 20
-  max_allocated_storage = 100
 
   storage_type      = "gp3"
   storage_encrypted = true
 
-  db_name  = "mydb"
+  db_name  = "threetier-rds"
   username = var.db_username
   password = var.db_password
 
@@ -68,7 +67,7 @@ resource "aws_db_instance" "three_tier_rds" {
   performance_insights_enabled = false
   monitoring_interval          = 0
 
-  apply_immediately = true
+  apply_immediately = false
 
   tags = {
     Name        = "ThreeTier-RDS"
