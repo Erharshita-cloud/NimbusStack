@@ -50,3 +50,12 @@ resource "aws_subnet" "private_db_1" {
   }
 }
 
+resource "aws_subnet" "private_db_2" {
+  vpc_id            = aws_vpc.three_tier_vpc.id
+  cidr_block        = var.private_db_subnet_2_cidr
+  availability_zone = var.az2
+
+  tags = {
+    Name = "Private-DB-2"
+  }
+}

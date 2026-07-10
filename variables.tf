@@ -46,6 +46,11 @@ variable "private_db_subnet_1_cidr" {
   default = "10.0.21.0/24"
 }
 
+variable "private_db_subnet_2_cidr" {
+  description = "CIDR block for Private DB Subnet 2"
+  type        = string
+  default = "10.0.22.0/24"
+}
 
 variable "az1" {
   type    = string
