@@ -73,7 +73,7 @@ resource "aws_route_table_association" "private_app2_assoc" {
 # Private DB Route Table 1
 #########################################################
 
-resource "aws_route_table" "private_db_rt_1" {
+resource "aws_route_table" "private_db_rt" {
   vpc_id = aws_vpc.three_tier_vpc.id
 
   tags = {
