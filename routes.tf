@@ -7,7 +7,7 @@ resource "aws_route_table" "public_rt" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.igw.id
+    gateway_id = aws_internet_gateway.three_tier_igw.id
   }
 
   tags = {
@@ -86,7 +86,3 @@ resource "aws_route_table_association" "private_db1_assoc" {
   route_table_id = aws_route_table.private_db_rt_1.id
 }
 
-resource "aws_route_table_association" "private_db2_assoc" {
-  subnet_id      = aws_subnet.private_db_2.id
-  route_table_id = aws_route_table.private_db_rt_2.id
-}

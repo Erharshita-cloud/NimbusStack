@@ -1,4 +1,4 @@
-resource "aws_db_instance" "mysql" {
+resource "aws_db_instance" "three_tier_rds" {
   identifier = "threetier-rds"
 
   engine         = "mysql"

@@ -2,7 +2,7 @@
 # CloudFront Distribution
 # -----------------------------------------
 
-resource "aws_cloudfront_distribution" "app_cdn" {
+resource "aws_cloudfront_distribution" "three_tier_cdn" {
 
   enabled = true
 
@@ -14,7 +14,7 @@ resource "aws_cloudfront_distribution" "app_cdn" {
   # ALB as Origin
   origin {
 
-    domain_name = aws_lb.application_lb.dns_name
+    domain_name = aws_lb.three_tier_alb.dns_name
 
     origin_id = "alb-origin"
 
