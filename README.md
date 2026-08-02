@@ -1,151 +1,202 @@
-<!-- ========================================================= -->
-<!--                    NIMBUSSTACK README                     -->
-<!--                     PART 1 - HERO                         -->
-<!-- ========================================================= -->
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=280&color=0:4F46E5,50:2563EB,100:06B6D4&text=NimbusStack&fontColor=ffffff&fontSize=55&fontAlignY=38&desc=Production-Grade%20AWS%20Infrastructure%20with%20Terraform&descAlignY=58&animation=fadeIn"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:4F46E5,50:2563EB,100:06B6D4&text=NimbusStack&fontColor=ffffff&fontSize=52&fontAlignY=38&desc=Production-Grade%20AWS%20Infrastructure%20as%20Code&descAlignY=58"/>
 
-<p align="center">
+<br>
 
-<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=700&size=28&duration=3000&pause=1200&center=true&vCenter=true&width=1000&lines=Production-Grade+AWS+Three-Tier+Architecture;Infrastructure+as+Code+with+Terraform;Highly+Available+%7C+Scalable+%7C+Secure;CloudFront+%7C+Auto+Scaling+%7C+Amazon+RDS;Built+Following+AWS+Best+Practices"/>
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=700&size=24&duration=3500&pause=1000&center=true&vCenter=true&width=900&lines=Production-Grade+AWS+Infrastructure;Terraform+%7C+CloudFront+%7C+Auto+Scaling;Secure+%7C+Scalable+%7C+Highly+Available;Built+Following+AWS+Best+Practices"/>
 
-</p>
+<br><br>
 
-<h1>
-☁️ NimbusStack
-</h1>
-
-<h3>
-
-A Production-Inspired AWS Three-Tier Infrastructure built entirely with Terraform.
-
-</h3>
-
-<p>
-
-Design • Automate • Scale • Secure
-
-</p>
+<img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws"/>
+<img src="https://img.shields.io/badge/Terraform-IaC-623CE4?style=for-the-badge&logo=terraform"/>
+<img src="https://img.shields.io/badge/CloudFront-CDN-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/RDS-MySQL-527FFF?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/AutoScaling-Enabled-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/CloudWatch-Monitoring-orange?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/License-MIT-red?style=for-the-badge"/>
 
 </div>
 
 ---
 
+# ☁️ About NimbusStack
+
+**NimbusStack** is a production-inspired **AWS Three-Tier Infrastructure** built entirely with **Terraform**.
+
+Instead of manually provisioning cloud resources, the complete infrastructure is managed as code—making deployments **repeatable, secure, scalable, and version-controlled**.
+
+The project demonstrates how modern cloud infrastructure is designed using AWS networking, automation, monitoring, security, and high-availability best practices.
+
+---
+
+# ✨ Highlights
+
+| Feature | Description |
+|---------|-------------|
+| ☁️ Infrastructure as Code | Complete AWS environment provisioned using Terraform |
+| 🌐 Three-Tier Architecture | Separate Presentation, Application & Database layers |
+| ⚖️ High Availability | Application Load Balancer with Auto Scaling Group |
+| 🔒 Secure Networking | Public & Private Subnets with least-privilege Security Groups |
+| 🌍 Global CDN | CloudFront improves performance and reduces latency |
+| 🗄️ Managed Database | Amazon RDS deployed in isolated private subnets |
+| 📊 Monitoring | CloudWatch metrics integrated with SNS notifications |
+| 💾 Remote State | Terraform State stored securely with state locking |
+
+---
+
+# 🏗️ Architecture
+
+```mermaid
+flowchart LR
+
+U((Users))
+
+CF[CloudFront]
+
+ALB[Application Load Balancer]
+
+subgraph App
+EC1[EC2]
+EC2[EC2]
+end
+
+RDS[(Amazon RDS)]
+
+CW[CloudWatch]
+
+SNS[SNS]
+
+U --> CF
+CF --> ALB
+ALB --> EC1
+ALB --> EC2
+EC1 --> RDS
+EC2 --> RDS
+EC1 --> CW
+EC2 --> CW
+CW --> SNS
+```
+
+---
+
+# 🚀 AWS Services
+
 <div align="center">
 
-### 🚀 Technology Stack
-
-<img src="https://skillicons.dev/icons?i=terraform,aws,linux,bash,git,github"/>
+| Service | Purpose |
+|:---------|:--------|
+| Amazon VPC | Secure Network |
+| Public & Private Subnets | Network Isolation |
+| Internet & NAT Gateway | Controlled Internet Access |
+| Application Load Balancer | Traffic Distribution |
+| EC2 Launch Template | Standardized Compute |
+| Auto Scaling Group | Elastic Scaling |
+| Amazon RDS | Managed Database |
+| CloudFront | Global Content Delivery |
+| IAM | Secure Resource Access |
+| CloudWatch | Monitoring & Metrics |
+| SNS | Email Notifications |
+| S3 + DynamoDB | Remote Terraform Backend |
 
 </div>
 
 ---
 
+# 🔒 Security by Design
+
+- Private EC2 instances with no direct public exposure
+- Amazon RDS deployed in dedicated private database subnets
+- Least-privilege IAM roles and Security Groups
+- Encrypted remote Terraform state
+- Network segmentation using VPC architecture
+- Monitoring and alerting through CloudWatch & SNS
+
+---
+
+# ⚡ Deployment
+
+```bash
+git clone https://github.com/<username>/NimbusStack.git
+
+terraform init
+
+terraform validate
+
+terraform plan
+
+terraform apply
+```
+
+Destroy infrastructure
+
+```bash
+terraform destroy
+```
+
+---
+
+# 📂 Project Structure
+
+```text
+NimbusStack/
+
+├── alb.tf
+├── autoscaling.tf
+├── cloudfront.tf
+├── cloudwatch.tf
+├── iam.tf
+├── launch-template.tf
+├── nat.tf
+├── outputs.tf
+├── provider.tf
+├── rds.tf
+├── routes.tf
+├── security-groups.tf
+├── sns.tf
+├── subnets.tf
+├── variables.tf
+├── vpc.tf
+├── user-data.sh
+└── README.md
+```
+
+---
+
+# 🎯 Skills Demonstrated
+
 <div align="center">
 
-### 🏷️ Project Badges
-
-![](https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws)
-![](https://img.shields.io/badge/Terraform-IaC-623CE4?style=for-the-badge&logo=terraform)
-![](https://img.shields.io/badge/CloudFront-CDN-0099ff?style=for-the-badge)
-![](https://img.shields.io/badge/AutoScaling-Enabled-success?style=for-the-badge)
-![](https://img.shields.io/badge/Amazon_RDS-MySQL-527FFF?style=for-the-badge)
-![](https://img.shields.io/badge/CloudWatch-Monitoring-orange?style=for-the-badge)
-![](https://img.shields.io/badge/SNS-Alerts-yellow?style=for-the-badge)
-![](https://img.shields.io/badge/License-MIT-red?style=for-the-badge)
+| AWS | DevOps | Infrastructure |
+|------|---------|---------------|
+| VPC Design | Terraform | Infrastructure as Code |
+| CloudFront | Git | Automation |
+| Auto Scaling | Linux | Cloud Security |
+| IAM | Networking | High Availability |
+| RDS | Monitoring | Disaster Recovery |
 
 </div>
 
 ---
 
-# 🌟 About NimbusStack
+# 📈 Future Enhancements
 
-**NimbusStack** is a production-inspired Infrastructure as Code (IaC) project that automates the deployment of a secure, scalable, and highly available AWS Three-Tier Architecture using **Terraform**.
-
-Rather than manually provisioning cloud resources, every infrastructure component—from networking and compute to monitoring and security—is defined declaratively as code, making deployments **repeatable, version-controlled, and reliable**.
-
-The project demonstrates modern DevOps principles by combining infrastructure automation, secure networking, high availability, monitoring, and cloud-native design into a single end-to-end solution.
-
-Whether you're a recruiter, cloud engineer, or DevOps enthusiast, NimbusStack showcases the practical implementation of AWS architectural best practices through Terraform.
-
----
-
-# 🎯 Project Objectives
-
-✔ Build a production-inspired AWS infrastructure
-
-✔ Automate infrastructure provisioning with Terraform
-
-✔ Follow Infrastructure as Code (IaC) best practices
-
-✔ Implement a secure three-tier network architecture
-
-✔ Design for scalability and high availability
-
-✔ Demonstrate cloud security fundamentals
-
-✔ Enable monitoring and alerting
-
-✔ Showcase real-world DevOps engineering practices
+- GitHub Actions CI/CD
+- AWS WAF
+- Route 53
+- ACM HTTPS
+- ECS / EKS Deployment
+- AWS Secrets Manager
+- Terraform Modules
 
 ---
 
-# ✨ Key Highlights
+<div align="center">
 
-| 🚀 Feature | Description |
-|------------|-------------|
-| ☁️ Infrastructure as Code | Entire infrastructure managed with Terraform |
-| 🌐 Three-Tier Architecture | Presentation, Application & Database Layers |
-| ⚖️ High Availability | Auto Scaling Group behind an Application Load Balancer |
-| 🔒 Secure Networking | Public and private subnet isolation with Security Groups |
-| 🌍 Global Content Delivery | Amazon CloudFront integration |
-| 🗄️ Managed Database | Amazon RDS deployed in private database subnets |
-| 📊 Observability | CloudWatch metrics with SNS notifications |
-| 🔐 IAM Security | Role-based access with least-privilege principles |
-| 📦 Remote Terraform State | State stored securely in Amazon S3 with DynamoDB locking |
-| 📈 Scalable Design | Built for future enhancements such as CI/CD, ECS and Kubernetes |
+### ⭐ Star this repository if you found it useful!
 
----
+**Built with ❤️ using Terraform & AWS**
 
-# 💡 Why This Project?
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4F46E5,50:2563EB,100:06B6D4&height=120&section=footer"/>
 
-Cloud infrastructure is no longer built manually—it is automated, version-controlled, and reproducible.
-
-NimbusStack reflects that philosophy by demonstrating how enterprise-grade AWS infrastructure can be provisioned using Infrastructure as Code while following cloud engineering best practices.
-
-This project emphasizes:
-
-- Infrastructure automation
-- Cloud-native architecture
-- Security by design
-- Scalability
-- Maintainability
-- Operational reliability
-
-It is intended to serve as both a learning resource and a portfolio project that reflects practical DevOps and cloud engineering skills.
-
----
-
-# 📑 Table of Contents
-
-- 🌟 About NimbusStack
-- 🏗️ Architecture Overview
-- ⚙️ AWS Services Used
-- ✨ Features
-- 🔒 Security Architecture
-- 📂 Repository Structure
-- 🚀 Deployment Guide
-- 📊 Monitoring & Observability
-- 💰 Cost Optimization
-- 🛠️ Terraform Workflow
-- 📈 Future Roadmap
-- 🤝 Contributing
-- 📄 License
-
----
-
-> **"Infrastructure should be predictable, scalable, secure, and fully automated. NimbusStack was built with that principle at its core."**
-
----
+</div>
